@@ -1,0 +1,6 @@
+services:
+  openscad-playground:
+    image: ghcr.io/lancemccarthy/openscad-playground:latest
+    restart: unless-stopped
+    ports:
+      - "${OPENSCAD_PORT:-8080}:8080"
