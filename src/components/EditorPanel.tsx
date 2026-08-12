@@ -10,7 +10,7 @@ import { MenuItem } from 'primereact/menuitem';
 import { Menu } from 'primereact/menu';
 import { buildUrlForStateParams } from '../state/fragment-state.ts';
 import { getBlankProjectState, defaultSourcePath } from '../state/initial-state.ts';
-import { ModelContext, FSContext } from './contexts.ts';
+import { ModelContext, FSContext, ThemeContext } from './contexts.ts';
 import FilePicker, {  } from './FilePicker.tsx';
 
 // const isMonacoSupported = false;
@@ -30,6 +30,8 @@ export default function EditorPanel({className, style}: {className?: string, sty
 
   const model = useContext(ModelContext);
   if (!model) throw new Error('No model');
+  const themeContext = useContext(ThemeContext);
+  if (!themeContext) throw new Error('No theme context');
 
   const menu = useRef<Menu>(null);
 
@@ -167,6 +169,7 @@ export default function EditorPanel({className, style}: {className?: string, sty
         {isMonacoSupported && (
           <Editor
             className="openscad-editor absolute-fill"
+            theme={themeContext.theme === 'dark' ? 'vs-dark' : 'light'}
             defaultLanguage="openscad"
             path={state.params.activePath}
             value={model.source}

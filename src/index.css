@@ -1,11 +1,160 @@
 body {
   margin: 0;
   font-family: var(--font-family);
+  color: var(--text-color);
+  background: var(--surface-ground);
   /* font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif; */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --translucent-surface: rgba(255, 255, 255, 0.4);
+}
+
+:root.dark-theme {
+  --surface-a: #18181b;
+  --surface-b: #111113;
+  --surface-c: #27272a;
+  --surface-d: #3f3f46;
+  --surface-e: #18181b;
+  --surface-f: #18181b;
+  --text-color: #e4e4e7;
+  --text-color-secondary: #a1a1aa;
+  --primary-color: #818cf8;
+  --primary-color-text: #09090b;
+  --surface-0: #09090b;
+  --surface-50: #18181b;
+  --surface-100: #27272a;
+  --surface-200: #3f3f46;
+  --surface-300: #52525b;
+  --surface-400: #71717a;
+  --surface-500: #a1a1aa;
+  --surface-600: #d4d4d8;
+  --surface-700: #e4e4e7;
+  --surface-800: #f4f4f5;
+  --surface-900: #fafafa;
+  --surface-ground: #09090b;
+  --surface-section: #111113;
+  --surface-card: #18181b;
+  --surface-overlay: #27272a;
+  --surface-border: #3f3f46;
+  --surface-hover: #27272a;
+  --focus-ring: 0 0 0 0.2rem rgba(129, 140, 248, 0.35);
+  --maskbg: rgba(0, 0, 0, 0.65);
+  --highlight-bg: #312e81;
+  --highlight-text-color: #eef2ff;
+  --translucent-surface: rgba(24, 24, 27, 0.72);
+}
+
+.settings-menu {
+  width: 14.5rem;
+}
+
+.theme-menu-item {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 1.25rem;
+  color: var(--text-color);
+}
+
+.theme-menu-value {
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+}
+
+.dark-theme .p-component,
+.dark-theme .p-component-overlay {
+  color: var(--text-color);
+}
+
+.dark-theme .p-fieldset-legend,
+.dark-theme .p-dialog-header,
+.dark-theme .p-dialog-content,
+.dark-theme .p-dialog-footer {
+  background: var(--surface-card) !important;
+  color: var(--text-color);
+}
+
+.dark-theme .p-inputtext,
+.dark-theme .p-dropdown,
+.dark-theme .p-treeselect,
+.dark-theme .p-inputnumber-button {
+  background: var(--surface-a);
+  color: var(--text-color);
+  border-color: var(--surface-border);
+}
+
+.dark-theme .p-dropdown-panel,
+.dark-theme .p-treeselect-panel,
+.dark-theme .p-treeselect-panel .p-treeselect-header,
+.dark-theme .p-treeselect-panel .p-tree,
+.dark-theme .p-menu,
+.dark-theme .p-toast-message {
+  background: var(--surface-overlay);
+  color: var(--text-color);
+  border-color: var(--surface-border);
+}
+
+.dark-theme .p-treeselect .p-treeselect-trigger,
+.dark-theme .p-treeselect-panel .p-treeselect-close,
+.dark-theme .p-treeselect-panel .p-treenode-content {
+  color: var(--text-color-secondary);
+}
+
+.dark-theme .p-treeselect-panel .p-treenode-content.p-highlight {
+  background: var(--highlight-bg);
+  color: var(--highlight-text-color);
+}
+
+.dark-theme .p-treeselect-panel .p-treenode-content:not(.p-highlight):hover {
+  background: var(--surface-hover);
+  color: var(--text-color);
+}
+
+.dark-theme .p-tabmenu .p-tabmenu-nav,
+.dark-theme .p-tabmenu .p-tabmenu-nav .p-tabmenuitem .p-menuitem-link {
+  background: var(--surface-ground);
+  color: var(--text-color-secondary);
+  border-color: var(--surface-border);
+}
+
+.dark-theme .p-tabmenu .p-tabmenu-nav .p-tabmenuitem.p-highlight .p-menuitem-link {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.dark-theme .p-togglebutton:not(.p-highlight) .p-button {
+  background: var(--surface-a);
+  color: var(--text-color-secondary);
+  border-color: var(--surface-border);
+}
+
+.dark-theme .p-togglebutton:not(.p-highlight) .p-button .p-button-icon {
+  color: inherit;
+}
+
+.dark-theme .p-togglebutton:not(.p-highlight):not(.p-disabled):hover .p-button {
+  background: var(--surface-hover);
+  color: var(--text-color);
+}
+
+.dark-theme .p-menu .p-menuitem > .p-menuitem-content .p-menuitem-link .p-menuitem-text,
+.dark-theme .p-menu .p-menuitem > .p-menuitem-content .p-menuitem-link .p-menuitem-icon {
+  color: var(--text-color);
+}
+
+.dark-theme .p-menu .p-menuitem:not(.p-highlight):not(.p-disabled) > .p-menuitem-content:hover,
+.dark-theme .p-menu .p-menuitem.p-focus > .p-menuitem-content,
+.dark-theme .p-dropdown-panel .p-dropdown-items .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+  background: var(--surface-hover);
+  color: var(--text-color);
 }
 
 code {

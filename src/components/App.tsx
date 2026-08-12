@@ -6,7 +6,7 @@ import { Model } from '../state/model';
 import EditorPanel from './EditorPanel';
 import ViewerPanel from './ViewerPanel';
 import Footer from './Footer';
-import { ModelContext, FSContext } from './contexts';
+import { ModelContext, FSContext, Theme, ThemeContext } from './contexts';
 import PanelSwitcher from './PanelSwitcher';
 import { ConfirmDialog } from 'primereact/confirmdialog';
 import CustomizerPanel from './CustomizerPanel';
@@ -14,9 +14,24 @@ import CustomizerPanel from './CustomizerPanel';
 
 export function App({initialState, statePersister, fs}: {initialState: State, statePersister: StatePersister, fs: FS}) {
   const [state, setState] = useState(initialState);
+  const [theme, setThemeState] = useState<Theme>(() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+    return 'dark';
+  });
+
+  const setTheme = (theme: Theme) => {
+    localStorage.setItem('theme', theme);
+    setThemeState(theme);
+  };
   
   const model = new Model(fs, state, setState, statePersister);
   useEffect(() => model.init());
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark-theme', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -74,8 +89,9 @@ export function App({initialState, statePersister, fs}: {initialState: State, st
   }
 
   return (
-    <ModelContext.Provider value={model}>
-      <FSContext.Provider value={fs}>
+    <ThemeContext.Provider value={{theme, setTheme}}>
+      <ModelContext.Provider value={model}>
+        <FSContext.Provider value={fs}>
         <div className='flex flex-column' style={{
             flex: 1,
           }}>
@@ -104,7 +120,8 @@ export function App({initialState, statePersister, fs}: {initialState: State, st
           <Footer />
           <ConfirmDialog />
         </div>
-      </FSContext.Provider>
-    </ModelContext.Provider>
+        </FSContext.Provider>
+      </ModelContext.Provider>
+    </ThemeContext.Provider>
   );
 }

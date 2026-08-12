@@ -6,6 +6,17 @@
     <title>OpenSCAD Playground</title>
     <meta name="description" content="OpenSCAD Playground: edit .scad models and render them to STL from the browser (WebAssembly build OpenSCAD, with Monaco editor and STL Viewer)">
 
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem('theme');
+        const theme = savedTheme === 'light' || savedTheme === 'dark'
+          ? savedTheme
+          : 'dark';
+        document.documentElement.classList.toggle('dark-theme', theme === 'dark');
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+
     <link rel="icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="logo192.png">
     <!-- https://developers.google.com/web/fundamentals/web-app-manifest/ -->
@@ -59,7 +70,7 @@
         padding: 0 !important;
       }
       .p-fieldset-legend {
-        background-color: rgba(255,255,255,0.4) !important;
+        background-color: var(--translucent-surface) !important;
       }
 
       .p-fieldset-legend,
@@ -78,7 +89,7 @@
 
       .monaco-editor,
       .openscad-editor {
-        background-color: rgba(255,255,255,0.5) !important;
+        background-color: var(--translucent-surface) !important;
       }
       textarea.openscad-editor {
         font-family: "Droid Sans Mono", "monospace", monospace;

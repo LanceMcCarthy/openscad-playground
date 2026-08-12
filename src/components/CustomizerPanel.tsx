@@ -57,8 +57,7 @@ export default function CustomizerPanel({className, style}: {className?: string,
         <Fieldset 
             style={{
               margin: '5px 10px 5px 10px',
-              // backgroundColor: 'transparent',
-              backgroundColor: 'rgba(255,255,255,0.4)',
+              backgroundColor: 'var(--translucent-surface)',
             }}
             onCollapse={() => setTabOpen(group, false)}
             onExpand={() => setTabOpen(group, true)}
