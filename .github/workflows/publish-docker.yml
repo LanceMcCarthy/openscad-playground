@@ -2,9 +2,6 @@ name: Publish Docker Image
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -94,3 +91,12 @@ jobs:
             --tag ghcr.io/lancemccarthy/openscad-playground:latest \
             ghcr.io/lancemccarthy/openscad-playground:latest-amd64 \
             ghcr.io/lancemccarthy/openscad-playground:latest-arm64
+
+  update-production:
+    name: "Update Production"
+    needs: publish_image
+    environment: production # has 1 minute wait timer
+    runs-on: ubuntu-latest
+    steps:
+      - name: "🚀 Trigger Portainer to pull images and redeploy the stack"
+        run: curl --fail -X POST "${{secrets.PORTAINER_WEBHOOK}}"
