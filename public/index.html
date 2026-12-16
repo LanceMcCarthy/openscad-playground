@@ -23,6 +23,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#000000">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css">
     <link rel="preload" href="openscad.wasm" as="fetch" crossorigin>
     <!-- Monaco is loaded from this CDN once the app script has run (see @monaco-editor/loader): open the
          connections (DNS + TCP + TLS, a few round trips) meanwhile; one per credentials mode (the loader's
@@ -107,6 +108,8 @@
       .opacity-0 {
         opacity: 0;
       }
+      .github-fork-ribbon:before { background-color: #333; }
+      .embed-mode .github-fork-ribbon { display: none; }
       .embed-mode .wasm-banner { padding-right: 8px !important; }
     </style>
     <script>
@@ -130,6 +133,12 @@
     </script>
   </head>
   <body>
+    <a target="_blank" class="github-fork-ribbon"
+       href="https://github.com/openscad/openscad-playground/tree/rewrite1"
+       data-ribbon="Fork me on GitHub"
+       title="Fork me on GitHub">
+       Fork me on GitHub
+    </a>
     <audio id="complete-sound" preload="none">
       <source src="complete.ogg" type='audio/ogg; codecs="opus"'>
       <source src="complete.m4a" type='audio/mp4; codecs="mp4a.40.2"'>
