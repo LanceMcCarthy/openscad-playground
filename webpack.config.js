@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const isDev = process.env.NODE_ENV !== 'production';
+const buildDate = new Date(process.env.OPENSCAD_BUILD_DATE ?? Date.now()).toISOString();
 
 
 /** @type {import('webpack').Configuration[]} */
@@ -88,6 +89,7 @@ const config = [
       // URL of the MCP setup page (e.g. '/mcp'): shows a 'Configure MCP' settings entry when non-empty.
       new webpack.DefinePlugin({
         'process.env.OPENSCAD_MCP_URL': JSON.stringify(process.env.OPENSCAD_MCP_URL ?? ''),
+        'process.env.OPENSCAD_BUILD_DATE': JSON.stringify(buildDate),
       }),
       ...(process.env.NODE_ENV === 'production' ? [
         new WorkboxPlugin.GenerateSW({

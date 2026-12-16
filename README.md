@@ -92,6 +92,12 @@ rm -fR ../ochafik.github.io/openscad2 && cp -R dist ../ochafik.github.io/opensca
 
 Libraries and fonts are pinned to exact commits in `libs-config.json` (`commit` fields), so builds are reproducible. To bump them to the current branch heads, run `npm run libs:update`, review the diff, and commit (`npm run libs:check` reports out-of-date pins without writing). Libraries with a stable release process (BOSL2, NopSCADlib) set a `tag` field instead: `libs:update` then pins the commit of that tag, and you bump the tag by hand.
 
+The full-page footer shows the build date in UTC. The Docker publish workflow records
+one timestamp at the start of the site build and uses it for both architecture images
+and their `org.opencontainers.image.created` label. Other builds use the webpack
+build time, or an explicit ISO timestamp supplied through `OPENSCAD_BUILD_DATE`.
+This is build metadata, not the container start time; embedded views omit the footer.
+
 ## Embedding
 
 The playground can be embedded in any page with an iframe. When it runs inside a frame it defaults to **embed mode**: no tab bar or footer, just the 3D viewer filling the frame and one discreet toolbar in the top-right corner with: the customizer toggle (only when the model has customizer parameters), **Download** (a menu of export formats, starting with **SCAD (source)**, the active file's OpenSCAD source), fullscreen (if the host/iframe allows it) and an exit to the full UI. The customizer opens as a translucent side sheet docked on the right (about 360px, 85% of the width on small screens): it overlays the viewer without resizing it, stays non-modal on desktop (the model remains interactive), and closes with the toolbar toggle, Escape, or a tap outside on small screens. The exit switches to the full UI in place in a top-level window and opens the same state in a new tab (`?embed=0`) when framed.

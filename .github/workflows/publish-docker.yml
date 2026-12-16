@@ -13,6 +13,8 @@ permissions:
 jobs:
   build_site:
     runs-on: ubuntu-latest
+    outputs:
+      build-date: ${{ steps.build-info.outputs.date }}
     steps:
       - uses: actions/checkout@v7
 
@@ -24,7 +26,13 @@ jobs:
 
       - run: npm ci
 
+      - name: Record image build date
+        id: build-info
+        run: echo "date=$(date -u +'%Y-%m-%dT%H:%M:%S.000Z')" >> "$GITHUB_OUTPUT"
+
       - run: npm run build:all
+        env:
+          OPENSCAD_BUILD_DATE: ${{ steps.build-info.outputs.date }}
 
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
@@ -61,8 +69,10 @@ jobs:
           password: ${{secrets.GITHUB_TOKEN}}
 
       - name: Build and push image
+        env:
+          BUILD_DATE: ${{ needs.build_site.outputs.build-date }}
         run: |
-          docker build --tag ghcr.io/lancemccarthy/openscad-playground:latest-${{ matrix.suffix }} .
+          docker build --build-arg BUILD_DATE="$BUILD_DATE" --tag ghcr.io/lancemccarthy/openscad-playground:latest-${{ matrix.suffix }} .
           docker push ghcr.io/lancemccarthy/openscad-playground:latest-${{ matrix.suffix }}
 
   publish_image:

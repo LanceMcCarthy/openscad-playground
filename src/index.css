@@ -53,6 +53,15 @@ body {
   width: 14.5rem;
 }
 
+.build-banner {
+  padding: 0.25rem 0.5rem;
+  border-top: 1px solid var(--surface-border);
+  color: var(--text-color-secondary);
+  background: var(--surface-ground);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 .theme-menu-item {
   display: grid;
   grid-template-columns: 1.25rem 1fr auto auto;

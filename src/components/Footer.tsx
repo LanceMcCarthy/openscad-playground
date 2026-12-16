@@ -107,5 +107,10 @@ export default function Footer({style}: {style?: CSSProperties}) {
 
       <Toast ref={toast} />
     </div>
+    <div className="build-banner">
+      Build: <time dateTime={process.env.OPENSCAD_BUILD_DATE}>
+        {process.env.OPENSCAD_BUILD_DATE!.replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC')}
+      </time>
+    </div>
   </>
 }

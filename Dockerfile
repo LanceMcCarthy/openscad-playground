@@ -1,5 +1,8 @@
 FROM cgr.dev/chainguard/nginx:latest
 
+ARG BUILD_DATE
+LABEL org.opencontainers.image.created=$BUILD_DATE
+
 COPY --chown=nginx:nginx dist/ /usr/share/nginx/html/
 
 EXPOSE 8080

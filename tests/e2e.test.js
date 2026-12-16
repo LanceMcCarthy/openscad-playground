@@ -794,6 +794,24 @@ describe('render supersede', () => {
   }, longTimeout);
 });
 
+describe('build banner', () => {
+  test('shows a UTC build date in the footer, not in embed mode', async () => {
+    const src = `#src=${encodeURIComponent('cube(5);')}`;
+    await page.goto(`${baseUrl}?embed=0${src}`);
+    const time = await page.waitForSelector('.build-banner time', { timeout: 45000 });
+    const date = await time.evaluate(el => el.dateTime);
+    expect(new Date(date).toISOString()).toBe(date);
+    expect(await time.evaluate(el => el.textContent)).toBe(date.replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC'));
+    if (process.env.OPENSCAD_BUILD_DATE) {
+      expect(date).toBe(new Date(process.env.OPENSCAD_BUILD_DATE).toISOString());
+    }
+
+    await page.goto(`${baseUrl}?embed=1${src}`);
+    await page.waitForSelector('button[aria-label="Download"]', { timeout: 45000 });
+    expect(await page.$('.build-banner')).toBeNull();
+  }, longTimeout);
+});
+
 describe('GitHub ribbon', () => {
   const ribbonVisible = (target) => target.evaluate(() => {
     const r = document.querySelector('.github-fork-ribbon');
