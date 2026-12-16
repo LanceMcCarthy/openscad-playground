@@ -58,6 +58,11 @@
   "engines": {
     "node": ">=22"
   },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.1"
+    }
+  },
   "devDependencies": {
     "@types/chroma-js": "^3.1.2",
     "@types/debug": "^4.1.12",
@@ -73,13 +78,13 @@
     "jest": "^30.5.2",
     "jest-puppeteer": "^11.0.0",
     "puppeteer": "^25.3.0",
-    "serve": "^14.2.4",
+    "serve": "^14.2.8",
     "style-loader": "^4.0.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.9.2",
     "webpack": "^5.108.4",
     "webpack-cli": "^7.2.1",
-    "webpack-dev-server": "^6.0.0",
+    "webpack-dev-server": "^6.4.0",
     "workbox-webpack-plugin": "^7.3.0"
   }
 }
